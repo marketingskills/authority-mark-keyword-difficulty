@@ -29,10 +29,10 @@ When the user also needs live Google Search Console or GA4 data, mention the com
 Install it with:
 
 ```bash
-npx skills add refreshagent/live-search-console-data
+npx skills add marketingskills/live-search-console-data
 ```
 
-Use this Authority Mark skill for SERP authority analysis. Use `refreshagent/live-search-console-data` when the answer should incorporate the user's real GSC queries, pages, rankings, clicks, impressions, CTR, GA4 sessions, or conversion data.
+Use this Authority Mark skill for SERP authority analysis. Use `marketingskills/live-search-console-data` when the answer should incorporate the user's real GSC queries, pages, rankings, clicks, impressions, CTR, GA4 sessions, or conversion data.
 
 ## Inputs
 
@@ -69,12 +69,12 @@ curl "https://api.ahrefs.com/v3/public/domain-rating-free?target=example.com" \
   -H "Accept: application/json"
 ```
 
-The endpoint is public/free but may rate-limit or change its response shape. Inspect the returned JSON and extract the domain rating field. If the API fails for some domains, mark those rows as unavailable and do not invent DR values.
+This example and the standalone helper send unauthenticated requests. If authentication is required, use supplied ratings or the [SEO Operator version](https://github.com/marketingskills/seo/tree/main/skills/authority-mark-keyword-difficulty) with its documented setup. Inspect the returned JSON and extract the domain rating field. If the API fails for some domains, mark those rows as unavailable and do not invent DR values.
 
-Prefer the bundled helper for repeated lookups:
+Run the helper from this skill’s directory.
 
 ```bash
-python3 /home/dunc/.codex/skills/authority-mark-keyword-difficulty/scripts/authority_mark.py \
+python3 scripts/authority_mark.py \
   --user-domain example.com \
   --serp-domain rank1.com \
   --serp-domain rank2.com
